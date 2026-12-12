@@ -1,29 +1,16 @@
-import { HeroVideoSection }    from "@/components/hero/hero-video-section";
-import { SiteNavbar }          from "@/components/layout/site-navbar";
-import { SiteFooter }          from "@/components/layout/site-footer";
-import { MarqueeStrip }        from "@/components/sections/marquee-strip";
-import { ServicesSection }     from "@/components/sections/services-section";
-import { FeaturedWorkSection } from "@/components/sections/featured-work-section";
-import { WhyAmaTechSection }   from "@/components/sections/why-amatech-section";
-import { TestimonialsSection } from "@/components/sections/testimonials-section";
-import { AboutTeaserSection }  from "@/components/sections/about-teaser-section";
-import { ContactCtaSection }   from "@/components/sections/contact-cta-section";
-import { SocialProofSection }  from "@/components/sections/social-proof-section";
+import { JigsawFeature } from "./apps/christmas-jigsaw/feature";
+import { HeroVideoSection } from "@/components/hero/hero-video-section";
+import { SiteNavbar } from "@/components/layout/site-navbar";
 
 export default function Home() {
   return (
     <main className="relative">
       <SiteNavbar />
       <HeroVideoSection />
-      <MarqueeStrip />
-      <ServicesSection />
-      <FeaturedWorkSection />
-      <WhyAmaTechSection />
-      <SocialProofSection />
-      <TestimonialsSection />
-      <AboutTeaserSection />
-      <ContactCtaSection />
-      <SiteFooter />
+      <section id="apps" className="mx-auto max-w-[1320px] px-5 py-16 md:px-10 md:py-28">
+        <h2 className="pb-8 text-[clamp(42px,6vw,84px)] leading-none tracking-[-0.06em]">Our apps<span className="text-[#cffe25]">.</span></h2>
+        <JigsawFeature />
+      </section>
     </main>
   );
 }

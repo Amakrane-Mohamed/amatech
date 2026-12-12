@@ -5,6 +5,7 @@ export type NavLink = {
 
 export const mainNavLinks: NavLink[] = [
   { label: "Home", href: "/" },
+  { label: "Apps", href: "/#apps" },
   { label: "Services", href: "/services" },
   { label: "Work", href: "/work" },
   { label: "About", href: "/about" },
