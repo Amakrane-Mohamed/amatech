@@ -7,7 +7,7 @@ const WORDS = ["Website", "SaaS", "App", "System", "Automation"];
 const HOLD = 1000;
 
 type AnimatedWordProps = {
-  /** Wait before the first word swap (ms), e.g. until hero intro finishes */
+  /** Wait before the first word swap (ms) */
   startDelayMs?: number;
 };
 
@@ -20,7 +20,6 @@ export function AnimatedWord({ startDelayMs = 0 }: AnimatedWordProps) {
 
     let idx = 0;
     let timer: ReturnType<typeof setTimeout>;
-    let startTimer: ReturnType<typeof setTimeout>;
 
     const cycle = () => {
       timer = setTimeout(() => {
@@ -50,7 +49,7 @@ export function AnimatedWord({ startDelayMs = 0 }: AnimatedWordProps) {
       }, HOLD);
     };
 
-    startTimer = setTimeout(cycle, startDelayMs);
+    const startTimer = setTimeout(cycle, startDelayMs);
 
     return () => {
       clearTimeout(startTimer);

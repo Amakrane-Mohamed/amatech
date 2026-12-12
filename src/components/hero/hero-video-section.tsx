@@ -1,29 +1,14 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import gsap from "gsap";
 
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
-import {
-  HERO_REVEAL_START,
-  HERO_STAGGER,
-  INTRO_ENTER_DURATION,
-  INTRO_EXIT_DURATION,
-  INTRO_EXIT_START,
-  INTRO_HOLD_DURATION,
-} from "@/lib/hero-intro-timing";
 import { AnimatedWord } from "./animated-word";
 
 const HERO_VIDEO_SRC = "/videos/eeeee.mp4";
 
 export function HeroVideoSection() {
-  const videoRef        = useRef<HTMLVideoElement>(null);
-  const introRef        = useRef<HTMLDivElement>(null);
-  const introTextRef    = useRef<HTMLDivElement>(null);
-  const progressWrapRef = useRef<HTMLDivElement>(null);
-  const progressFillRef = useRef<HTMLDivElement>(null);
-  const progressPctRef  = useRef<HTMLSpanElement>(null);
-  const contentRef      = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const prefersReducedMotion = usePrefersReducedMotion();
 
   /* ── video autoplay ── */
@@ -32,153 +17,6 @@ export function HeroVideoSection() {
     if (!video) return;
     if (prefersReducedMotion) { video.pause(); return; }
     void video.play().catch(() => {});
-  }, [prefersReducedMotion]);
-
-  /* ── intro → hero reveal ── */
-  useEffect(() => {
-    const intro        = introRef.current;
-    const text         = introTextRef.current;
-    const progressWrap = progressWrapRef.current;
-    const progressFill = progressFillRef.current;
-    const progressPct  = progressPctRef.current;
-    const content      = contentRef.current;
-    if (!intro || !text || !progressWrap || !progressFill || !progressPct || !content) return;
-
-    const header = document.querySelector<HTMLElement>(".site-header");
-    const heroItems = [
-      content.querySelector<HTMLElement>(".hero-badge"),
-      content.querySelector<HTMLElement>(".hero-heading"),
-      content.querySelector<HTMLElement>(".hero-desc"),
-      content.querySelector<HTMLElement>(".hero-ctas-wrap"),
-    ].filter((el): el is HTMLElement => el !== null);
-
-    if (prefersReducedMotion) {
-      gsap.set(intro, { display: "none" });
-      gsap.set(heroItems, { opacity: 1, y: 0, filter: "blur(0px)" });
-      if (header) {
-        gsap.set(header, {
-          opacity: 1,
-          y: 0,
-          visibility: "visible",
-          pointerEvents: "auto",
-        });
-        header.removeAttribute("aria-hidden");
-      }
-      return;
-    }
-
-    gsap.set(text, {
-      opacity: 0,
-      letterSpacing: "0.55em",
-      filter: "blur(6px)",
-    });
-    gsap.set(progressWrap, { opacity: 0 });
-    gsap.set(progressFill, { scaleX: 0, transformOrigin: "left center" });
-    progressPct.textContent = "0%";
-    gsap.set(heroItems, {
-      opacity: 0,
-      y: 28,
-      filter: "blur(4px)",
-    });
-    if (header) {
-      gsap.set(header, {
-        opacity: 0,
-        y: -16,
-        visibility: "hidden",
-        pointerEvents: "none",
-      });
-      header.setAttribute("aria-hidden", "true");
-    }
-
-    const counter = { value: 0 };
-    const tl = gsap.timeline();
-
-    // 0s — "Amatech" fades in, letters contract wide → tight
-    tl.to(
-      text,
-      {
-        opacity: 1,
-        letterSpacing: "-0.04em",
-        filter: "blur(0px)",
-        duration: INTRO_ENTER_DURATION,
-        ease: "power3.out",
-      },
-      0
-    )
-
-      // ~1s — settled, hold + progress bar fills 0→100%
-      .to({}, { duration: INTRO_HOLD_DURATION }, INTRO_ENTER_DURATION)
-      .to(progressWrap, { opacity: 1, duration: 0.35, ease: "power2.out" }, INTRO_ENTER_DURATION)
-      .to(progressFill, { scaleX: 1, duration: INTRO_HOLD_DURATION, ease: "none" }, INTRO_ENTER_DURATION)
-      .to(counter, {
-        value: 100,
-        duration: INTRO_HOLD_DURATION,
-        ease: "none",
-        onUpdate() {
-          progressPct.textContent = Math.round(counter.value) + "%";
-        },
-      }, INTRO_ENTER_DURATION)
-
-      // ~2.4s — expand + blur out
-      .to(
-        text,
-        {
-          opacity: 0,
-          letterSpacing: "0.18em",
-          filter: "blur(14px)",
-          duration: INTRO_EXIT_DURATION,
-          ease: "power2.inOut",
-        },
-        INTRO_EXIT_START
-      )
-      .to(
-        intro,
-        {
-          opacity: 0,
-          duration: 0.4,
-          ease: "power1.inOut",
-          onComplete() {
-            gsap.set(intro, { display: "none" });
-          },
-        },
-        INTRO_EXIT_START + 0.15
-      )
-
-      // ~3s — hero content staggers in (header reveals at same time)
-      .to(
-        heroItems,
-        {
-          opacity: 1,
-          y: 0,
-          filter: "blur(0px)",
-          duration: 0.8,
-          ease: "power2.out",
-          stagger: HERO_STAGGER,
-        },
-        HERO_REVEAL_START
-      );
-
-    if (header) {
-      tl.to(
-        header,
-        {
-          opacity: 1,
-          y: 0,
-          visibility: "visible",
-          pointerEvents: "auto",
-          duration: 0.8,
-          ease: "power2.out",
-          onStart() {
-            header.removeAttribute("aria-hidden");
-          },
-        },
-        HERO_REVEAL_START
-      );
-    }
-
-    return () => {
-      tl.kill();
-    };
   }, [prefersReducedMotion]);
 
   return (
@@ -205,24 +43,7 @@ export function HeroVideoSection() {
         aria-hidden
       />
 
-      {/* ── Intro overlay ── */}
-      <div ref={introRef} className="hero-intro">
-        <div className="hero-intro-inner">
-          <div ref={introTextRef} className="hero-intro-text">
-            Amatech
-          </div>
-          <div ref={progressWrapRef} className="intro-progress-wrap" aria-hidden>
-            <div className="intro-progress-track">
-              <div ref={progressFillRef} className="intro-progress-fill" />
-            </div>
-            <span ref={progressPctRef} className="intro-progress-pct">0%</span>
-          </div>
-        </div>
-      </div>
-
-      {/* ── Hero content (hidden until intro finishes) ── */}
       <div
-        ref={contentRef}
         className="relative z-10 flex h-full flex-col items-center justify-center px-6 text-center"
       >
         {/* Badge */}
@@ -242,7 +63,7 @@ export function HeroVideoSection() {
         <h1 className="hero-heading text-center">
           Turn your big idea into
           <br />a stunning{" "}
-          <AnimatedWord startDelayMs={HERO_REVEAL_START * 1000 + 400} />
+          <AnimatedWord startDelayMs={400} />
         </h1>
 
         {/* Description */}
