@@ -8,7 +8,7 @@ const inter = Inter({
   display: "swap",
 });
 
-import { AppProviders } from "@/components/providers/app-providers";
+import { AppFooter } from "@/components/layout/app-footer";
 import { siteConfig } from "@/lib/site";
 
 import "./globals.css";
@@ -30,7 +30,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`h-full antialiased ${inter.variable}`}>
-      <body className="min-h-full font-sans">{children}</body>
+      <body className="min-h-full font-sans">
+        {children}
+        <AppFooter />
+      </body>
     </html>
   );
 }
