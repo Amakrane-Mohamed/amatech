@@ -27,7 +27,6 @@ export function TestimonialsSection() {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    setProgress(0);
     const start = performance.now();
     let raf: number;
 

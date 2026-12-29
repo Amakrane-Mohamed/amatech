@@ -1,3 +1,4 @@
+import { PlannerLinks } from "@/app/apps/2027-yearly-planner/feature";
 import { name as visionName, path as visionPath, support } from "@/app/apps/vision-board-2027/info";
 import Link from "next/link";
 
@@ -17,6 +18,7 @@ export function AppFooter() {
             </div>
           );
         })}
+        <PlannerLinks />
       </nav>
     </footer>
   );

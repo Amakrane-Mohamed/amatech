@@ -1,3 +1,4 @@
+import { PlannerFeature } from "./apps/2027-yearly-planner/feature";
 import { VisionFeature } from "./apps/vision-board-2027/feature";
 import { DropFeature } from "./apps/drop-jigsaw-solitaire/feature";
 import { JigsawFeature } from "./apps/christmas-jigsaw/feature";
@@ -14,6 +15,7 @@ export default function Home() {
         <JigsawFeature />
         <div className="mt-8"><DropFeature /></div>
         <div className="mt-8"><VisionFeature /></div>
+        <PlannerFeature />
       </section>
     </main>
   );
